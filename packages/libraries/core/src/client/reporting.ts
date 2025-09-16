@@ -43,6 +43,11 @@ export function createReporting(pluginOptions: HivePluginOptions): SchemaReporte
     logger.error,
   );
   logIf(
+    typeof reportingOptions.target !== 'string' || reportingOptions.target.length === 0,
+    '[hive][reporting] target is missing',
+    logger.error,
+  );
+  logIf(
     typeof token !== 'string' || token.length === 0,
     '[hive][reporting] token is missing',
     logger.error,
@@ -70,6 +75,7 @@ export function createReporting(pluginOptions: HivePluginOptions): SchemaReporte
                 service: reportingOptions.serviceName ?? null,
                 url: reportingOptions.serviceUrl ?? null,
                 force: true,
+                target: reportingOptions.target,
               },
             },
           }),
